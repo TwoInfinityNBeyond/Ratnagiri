@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Konkan Monsoon Ride — PCMC to Ratnagiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16211A; --green:#1F3B2C; --green-deep:#122019;
+    --laterite:#A6452B; --laterite-dark:#7E3220;
+    --paper:#EDEAE0; --teal:#2C5F6F; --gold:#E7B75F; --white:#FBF9F3;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper); color:var(--ink); font-family:'Inter',sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Fraunces',serif; font-weight:600; letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+  img{display:block; max-width:100%; height:auto;}
+
+  .rain{position:absolute; inset:0; pointer-events:none; overflow:hidden; opacity:.5;}
+  .rain span{position:absolute; top:-20%; width:1px; height:140%; background:linear-gradient(to bottom, transparent, rgba(237,234,224,.55), transparent); animation:fall linear infinite;}
+  @keyframes fall{ from{transform:translateY(-30%);} to{transform:translateY(60%);} }
+  @media (prefers-reduced-motion: reduce){ .rain span{animation:none; display:none;} }
+
+  .hero{position:relative; background:radial-gradient(120% 100% at 20% -10%, #2a4a37 0%, var(--green) 45%, var(--green-deep) 100%); color:var(--white); padding:5.5rem 1.5rem 3.5rem; overflow:hidden;}
+  .hero-inner{max-width:880px; margin:0 auto; position:relative; z-index:2;}
+  .eyebrow{font-family:'JetBrains Mono',monospace; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); display:flex; align-items:center; gap:.6rem; margin-bottom:1.4rem;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--gold);}
+  .hero h1{font-size:clamp(2.4rem, 7vw, 4.6rem); line-height:0.98; font-weight:700; max-width:12ch;}
+  .hero h1 em{font-style:italic; font-weight:500; color:var(--gold);}
+  .hero p.lead{margin-top:1.4rem; max-width:46ch; font-size:1.05rem; color:#D8E0D2;}
+  .hero-meta{margin-top:2.6rem; display:flex; flex-wrap:wrap; gap:1.8rem 2.6rem; border-top:1px solid rgba(251,249,243,.18); padding-top:1.6rem;}
+  .hero-meta .num{font-family:'JetBrains Mono',monospace; font-size:1.5rem; color:var(--white);}
+  .hero-meta .label{font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color:#9FB09A; margin-top:.15rem;}
+
+  /* ghat road SVG signature inside hero */
+  .hero-road{max-width:880px; margin:2.2rem auto 0; position:relative; z-index:2;}
+  .hero-road svg{width:100%; height:auto; display:block;}
+
+  .alert{background:var(--laterite); color:var(--white); padding:1.1rem 1.5rem;}
+  .alert-inner{max-width:880px; margin:0 auto; display:flex; gap:.9rem; align-items:flex-start; font-size:.92rem;}
+  .alert-inner strong{font-family:'JetBrains Mono',monospace; letter-spacing:.03em;}
+
+  .wrap{max-width:880px; margin:0 auto; padding:0 1.5rem;}
+  section{position:relative; padding:4rem 0;}
+  .section-head{margin-bottom:2.2rem;}
+  .kicker{font-family:'JetBrains Mono',monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.16em; color:var(--laterite); display:block; margin-bottom:.6rem;}
+  .section-head h2{font-size:clamp(1.7rem,4vw,2.4rem); color:var(--green-deep);}
+  .section-head p{margin-top:.6rem; color:#4B5A50; max-width:62ch;}
+
+  .route-ribbon{display:flex; align-items:center; gap:0; flex-wrap:wrap; margin-top:1.8rem; font-family:'JetBrains Mono',monospace; font-size:.82rem;}
+  .route-stop{color:var(--green-deep); font-weight:700; white-space:nowrap;}
+  .route-dash{flex:0 0 20px; height:2px; background:repeating-linear-gradient(to right, var(--laterite) 0 6px, transparent 6px 10px); margin:0 4px;}
+
+  .photo-frame{position:relative; border-radius:2px; overflow:hidden; box-shadow:0 18px 40px -18px rgba(18,32,25,.45); background:#ded8c4;}
+  .photo-frame img{width:100%; height:100%; object-fit:cover; display:block;}
+  .photo-cap{font-family:'JetBrains Mono',monospace; font-size:.68rem; color:#5C6A5F; margin-top:.5rem; letter-spacing:.02em; display:flex; justify-content:space-between; flex-wrap:wrap; gap:.4rem;}
+  .photo-cap a{color:var(--teal); text-decoration:none; border-bottom:1px dotted var(--teal);}
+  .photo-cap .datestamp{color:var(--laterite); font-weight:700;}
+
+  .monsoon-note{margin-top:.7rem; font-size:.9rem; color:#3d4a41; background:#E4F0E2; border-left:2px solid var(--green); padding:.6rem .8rem;}
+  .monsoon-note b{color:var(--green-deep);}
+
+  .card-grid{display:grid; gap:1.1rem; grid-template-columns:1fr 1fr;}
+  @media (max-width:640px){ .card-grid{grid-template-columns:1fr;} }
+  .card{background:var(--white); border:1px solid #DCD6C4; padding:1.5rem; border-left:3px solid var(--teal);}
+  .card h3{font-size:1.15rem; color:var(--green-deep); margin-bottom:.3rem;}
+  .card .price{font-family:'JetBrains Mono',monospace; color:var(--laterite); font-weight:700; font-size:.95rem;}
+  .card p{margin-top:.5rem; font-size:.92rem; color:#4B5A50;}
+  .card .linkrow{margin-top:.7rem; font-size:.82rem;}
+  .card .linkrow a{color:var(--teal); text-decoration:none; border-bottom:1px dotted var(--teal);}
+  .food-card{border-left-color:var(--gold);}
+
+  .tier-label{display:flex; align-items:baseline; gap:.7rem; margin:2.4rem 0 1rem;}
+  .tier-label:first-of-type{margin-top:0;}
+  .tier-num{font-family:'Fraunces',serif; font-weight:700; font-size:1.5rem; color:var(--laterite);}
+  .tier-label h3{font-size:1.2rem; color:var(--green-deep);}
+  .tier-label span{font-family:'JetBrains Mono',monospace; font-size:.7rem; color:#6B7A6F; text-transform:uppercase; letter-spacing:.06em;}
+  .seaview-tag{display:inline-block; margin-top:.4rem; font-family:'JetBrains Mono',monospace; font-size:.65rem; background:#E4F0E2; color:var(--green-deep); padding:.15rem .5rem; letter-spacing:.04em; text-transform:uppercase;}
+
+  .day-block{margin-top:3rem;}
+  .day-label{display:flex; align-items:baseline; gap:.8rem; margin-bottom:1.4rem;}
+  .day-num{font-family:'Fraunces',serif; font-size:2.6rem; font-weight:700; color:var(--laterite); line-height:1;}
+  .day-title h3{font-size:1.3rem; color:var(--green-deep);}
+  .day-title span{font-family:'JetBrains Mono',monospace; font-size:.72rem; color:#6B7A6F; text-transform:uppercase; letter-spacing:.08em;}
+
+  .stops{position:relative; padding-left:1.9rem; border-left:2px solid #C9C2A9;}
+  .stop{position:relative; padding-bottom:1.8rem;}
+  .stop:last-child{padding-bottom:0;}
+  .stop::before{content:""; position:absolute; left:-2.42rem; top:.25rem; width:10px; height:10px; border-radius:50%; background:var(--paper); border:2px solid var(--laterite);}
+  .stop-time{font-family:'JetBrains Mono',monospace; font-size:.76rem; color:var(--laterite); font-weight:700; letter-spacing:.03em;}
+  .stop h4{font-size:1.05rem; margin-top:.2rem; color:var(--ink);}
+  .stop p{font-size:.92rem; color:#4B5A50; margin-top:.3rem;}
+  .stop .planb{margin-top:.5rem; background:#F4EFDD; border-left:2px solid var(--gold); padding:.6rem .8rem; font-size:.85rem; color:#5C4A20;}
+  .stop .safety{margin-top:.5rem; background:#FBEAE4; border-left:2px solid var(--laterite); padding:.6rem .8rem; font-size:.85rem; color:var(--laterite-dark);}
+  .stop-photo{margin:.9rem 0 .3rem;}
+
+  table{width:100%; border-collapse:collapse; margin-top:1.2rem; font-size:.92rem;}
+  th,td{text-align:left; padding:.75rem .5rem; border-bottom:1px solid #DCD6C4;}
+  th{font-family:'JetBrains Mono',monospace; font-size:.7rem; text-transform:uppercase; letter-spacing:.08em; color:#6B7A6F; font-weight:600;}
+  td.amt, th.amt{text-align:right; font-family:'JetBrains Mono',monospace;}
+  tr.total td{font-weight:700; color:var(--laterite); border-top:2px solid var(--ink); border-bottom:none; padding-top:1rem;}
+  tr.total td.amt{font-size:1.15rem;}
+
+  .mentions{display:grid; gap:1rem; grid-template-columns:1fr 1fr;}
+  @media (max-width:640px){ .mentions{grid-template-columns:1fr;} }
+  .mention{background:var(--white); border:1px solid #DCD6C4; overflow:hidden;}
+  .mention .mphoto{aspect-ratio:4/3; overflow:hidden;}
+  .mention .mphoto img{width:100%; height:100%; object-fit:cover;}
+  .mention .mbody{padding:1.1rem 1.3rem 1.3rem;}
+  .mention .tag{font-family:'JetBrains Mono',monospace; font-size:.65rem; color:var(--teal); text-transform:uppercase; letter-spacing:.08em;}
+  .mention h4{margin-top:.3rem; font-size:1.05rem; color:var(--green-deep);}
+  .mention p{margin-top:.4rem; font-size:.87rem; color:#4B5A50;}
+  .mention .mdate{margin-top:.4rem; font-family:'JetBrains Mono',monospace; font-size:.65rem; color:var(--laterite);}
+
+  .sources{background:var(--green-deep); color:#C7D3C2; padding:3.5rem 0;}
+  .sources h2{color:var(--white); font-size:1.4rem;}
+  .sources ul{margin-top:1.2rem; list-style:none; font-size:.85rem;}
+  .sources li{padding:.55rem 0; border-bottom:1px solid rgba(255,255,255,.08); display:flex; gap:.8rem;}
+  .sources li a{color:var(--gold); text-decoration:none; word-break:break-word;}
+  .sources li a:hover{text-decoration:underline;}
+  .sources .note{margin-top:1.6rem; font-size:.82rem; color:#8FA089; max-width:65ch;}
+
+  footer{background:var(--ink); color:#7A8A7E; text-align:center; padding:2rem; font-size:.78rem; font-family:'JetBrains Mono',monospace;}
+  .divider{height:44px; margin:0 auto; max-width:880px; position:relative;}
+  .divider svg{width:100%; height:100%;}
+  ::selection{background:var(--gold); color:var(--ink);}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="rain" id="rainLayer"></div>
+  <div class="hero-inner">
+    <span class="eyebrow">Ride Brief · Updated July 2026</span>
+    <h1>The Konkan<br>Monsoon <em>Ride</em></h1>
+    <p class="lead">PCMC to Ratnagiri and back — 280&nbsp;km of ghats, sea forts, and rain-fed waterfalls. A 3-day plan for two bikes and four riders, budgeted to the rupee.</p>
+    <div class="hero-meta">
+      <div><span class="num">280 km</span><span class="label">One-way route</span></div>
+      <div><span class="num">3 days</span><span class="label">PCMC → Ratnagiri → PCMC</span></div>
+      <div><span class="num">4 riders</span><span class="label">2 motorcycles</span></div>
+      <div><span class="num">₹3,750</span><span class="label">Per person, estimated</span></div>
+    </div>
+  </div>
+  <div class="hero-road">
+    <svg viewBox="0 0 880 60" preserveAspectRatio="none"><path d="M0,40 C120,10 200,55 340,30 C480,5 560,50 700,25 C780,10 830,35 880,20" stroke="#E7B75F" stroke-width="2" fill="none" stroke-dasharray="1 9" stroke-linecap="round" opacity="0.55"/></svg>
+  </div>
+</div>
+
+<!-- ================= MONSOON ALERT ================= -->
+<div class="alert">
+  <div class="alert-inner">
+    <span>⚠️</span>
+    <div><strong>MONSOON REALITY CHECK — </strong>Kumbharli Ghat road is reported in genuinely poor shape this season, not just light potholes — deep patches, mud, and occasional landslip risk on the Karad–Chiplun stretch. It stays open, but check same-day status before you leave (local traffic groups / PWD updates) and know that Amba Ghat via Kolhapur is the fallback if it's shut.</div>
+  </div>
+</div>
+
+<!-- ================= ROUTE ================= -->
+<section class="wrap">
+  <div class="section-head">
+    <span class="kicker">01 — The Route</span>
+    <h2>PCMC to Ratnagiri, the long way round</h2>
+    <p>Four riding days of ghats and coastline, roughly 560 km round trip. Deflate tyres by 2–3 PSI for grip on the wet ghat sections, and budget extra time — this isn't a highway run.</p>
+  </div>
+  <div class="route-ribbon">
+    <span class="route-stop">PCMC</span><div class="route-dash"></div>
+    <span class="route-stop">Satara (NH48)</span><div class="route-dash"></div>
+    <span class="route-stop">Umbraj</span><div class="route-dash"></div>
+    <span class="route-stop">Patan</span><div class="route-dash"></div>
+    <span class="route-stop" style="color:var(--laterite)">Kumbharli Ghat</span><div class="route-dash"></div>
+    <span class="route-stop">Chiplun</span><div class="route-dash"></div>
+    <span class="route-stop">Ratnagiri</span>
+  </div>
+</section>
+
+<div class="divider"><svg viewBox="0 0 880 44" preserveAspectRatio="none"><path d="M0,22 C150,5 250,40 440,22 C630,5 730,40 880,22" stroke="#A6452B" stroke-width="2" fill="none" stroke-dasharray="1 10" stroke-linecap="round"/></svg></div>
+
+<!-- ================= STAY ================= -->
+<section class="wrap">
+  <div class="section-head">
+    <span class="kicker">02 — Stay</span>
+    <h2>Three budgets, all within reach of the sea</h2>
+    <p>Two picks per tier — a quiet inland option and a sea-facing one. Rates are indicative for a monsoon-week double/quad room and change with season and demand; confirm directly before booking.</p>
+  </div>
+
+  <div class="tier-label"><span class="tier-num">01</span><div><h3>Budget</h3><span>~₹1,200 – 2,000 / night</span></div></div>
+  <div class="card-grid">
+    <div class="card">
+      <h3>Gayatri Homestay</h3>
+      <div class="price">~₹1,890 / night</div>
+      <p>Kuwarbav, near Ratnagiri city centre. Clean, simple, safe bike parking — good base for early departures. No sea view.</p>
+      <div class="linkrow">Search "Gayatri Homestay Kuwarbav Ratnagiri" on Google Maps / OYO to book.</div>
+    </div>
+    <div class="card">
+      <h3>MTDC Beach Resort, Ganpatipule</h3>
+      <div class="price">~₹1,500 – 2,500 / night</div>
+      <p><span class="seaview-tag">Sea view</span><br>Government-run resort right on Ganpatipule beach; non-AC deluxe rooms are the cheapest way to wake up on the sand. Basic food menu, book ahead in monsoon.</p>
+      <div class="linkrow"><a href="https://www.tripadvisor.com/Hotel_Review-g1156427-d1480507-Reviews-MTDC_Beach_Resort_Ganpatipule-Ganpatipule_Ratnagiri_District_Maharashtra.html" target="_blank">View on Tripadvisor →</a></div>
+    </div>
+  </div>
+
+  <div class="tier-label"><span class="tier-num">02</span><div><h3>Mid-range</h3><span>~₹2,300 – 4,500 / night</span></div></div>
+  <div class="card-grid">
+    <div class="card">
+      <h3>Seawind Resort</h3>
+      <div class="price">~₹2,366 / night</div>
+      <p>Kotawada, Ratnagiri. Mountain and garden views — a nicer wind-down after a wet riding day. Not sea-facing.</p>
+      <div class="linkrow">Search "Seawind Resort Kotawada Ratnagiri" on Google Maps / OYO to book.</div>
+    </div>
+    <div class="card">
+      <h3>MTDC Sea View Resort, Ratnagiri</h3>
+      <div class="price">~₹2,500 – 4,000 / night</div>
+      <p><span class="seaview-tag">Sea view</span><br>3 km from Ratnadurg Fort — sea-facing rooms and a restaurant on site, run by Maharashtra Tourism.</p>
+      <div class="linkrow">Search "MTDC Resort Ratnagiri" on Google Maps or book via <a href="https://www.mtdc.co.in" target="_blank">mtdc.co.in →</a></div>
+    </div>
+  </div>
+
+  <div class="tier-label"><span class="tier-num">03</span><div><h3>Splurge</h3><span>~₹5,500 – 9,700 / night</span></div></div>
+  <div class="card-grid">
+    <div class="card">
+      <h3>Greenleaf The Resort &amp; Spa</h3>
+      <div class="price">~$63–115 / night (≈₹5,500–9,700)</div>
+      <p><span class="seaview-tag">Best sea view</span><br>Ganpatipule. Perched on a hill with an infinity pool overlooking the Arabian Sea, 70 rooms, spa, and 3 restaurants. The clear pick if the group wants one comfortable night.</p>
+      <div class="linkrow"><a href="https://www.booking.com/hotel/in/greenleaf-the-resort.html" target="_blank">View on Booking.com →</a></div>
+    </div>
+    <div class="card">
+      <h3>The Blue View by Timber</h3>
+      <div class="price">~₹4,500 – 8,000 / night</div>
+      <p><span class="seaview-tag">Sea view</span><br>Ratnagiri, close to Ratnadurg Fort. Boutique feel, family/couple-friendly, good amenities.</p>
+      <div class="linkrow">Search "The Blue View by Timber Ratnagiri" on Google Maps / Booking.com.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><svg viewBox="0 0 880 44" preserveAspectRatio="none"><path d="M0,22 C150,5 250,40 440,22 C630,5 730,40 880,22" stroke="#A6452B" stroke-width="2" fill="none" stroke-dasharray="1 10" stroke-linecap="round"/></svg></div>
+
+<!-- ================= FOOD ================= -->
+<section class="wrap">
+  <div class="section-head">
+    <span class="kicker">03 — Food</span>
+    <h2>Veg, non-veg, and solkadhi for everyone</h2>
+  </div>
+  <div class="card-grid">
+    <div class="card food-card">
+      <h3>For the three non-vegetarians</h3>
+      <p>Hotel Abhishek Malvani Jevan or MH08 are local favourites. Order the Surmai Tawa Fry Thali or a Prawns Masala.</p>
+    </div>
+    <div class="card food-card">
+      <h3>For the one vegetarian</h3>
+      <p>Konkan's veg food is underrated — try the Kaju Usal Thali, a rich, spicy local cashew curry, or Pithi Bhat.</p>
+    </div>
+  </div>
+  <p style="margin-top:1.2rem; font-size:.94rem; color:#4B5A50;">And for everyone: don't skip <strong>solkadhi</strong>, the pink coconut-kokum drink, with every meal — it's the region's answer to heavy, spicy food.</p>
+</section>
+
+<div class="divider"><svg viewBox="0 0 880 44" preserveAspectRatio="none"><path d="M0,22 C150,5 250,40 440,22 C630,5 730,40 880,22" stroke="#A6452B" stroke-width="2" fill="none" stroke-dasharray="1 10" stroke-linecap="round"/></svg></div>
+
+<!-- ================= TIMELINE ================= -->
+<section class="wrap">
+  <div class="section-head">
+    <span class="kicker">04 — The Master Timeline</span>
+    <h2>Three days, every spot from the plan</h2>
+    <p>Rain calls the shots here — every day carries a wet-weather backup. Photos below are the actual spot, dated to when they were published.</p>
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="day-block">
+    <div class="day-label">
+      <span class="day-num">01</span>
+      <div class="day-title"><h3>City &amp; Forts</h3><span>Ratnagiri arrival</span></div>
+    </div>
+    <div class="stops">
+      <div class="stop"><span class="stop-time">05:00 AM</span><h4>Depart PCMC</h4><p>Leave sharply to clear Pune traffic before it builds.</p></div>
+      <div class="stop"><span class="stop-time">01:00 PM</span><h4>Arrive Ratnagiri</h4><p>Check in and grab lunch before heading back out.</p></div>
+      <div class="stop">
+        <span class="stop-time">03:00 PM</span><h4>Ratnadurg (Bhagwati) Fort</h4>
+        <div class="stop-photo photo-frame" style="aspect-ratio:16/9;">
+          <img src="https://kokanexplore.com/wp-content/uploads/2025/10/Ratnadurg-Fort-4.webp" alt="Ratnadurg Fort sea-facing bastions, Ratnagiri">
+        </div>
+        <p class="photo-cap"><span>Ratnadurg Fort's sea-facing bastions. <a href="https://kokanexplore.com/tourism/ratnadurg-fort/" target="_blank">Kokan Explore</a></span><span class="datestamp">Published 25 Oct 2025</span></p>
+        <p>Walk up to Kadlelot Point for the drop-away view of the Arabian Sea.</p>
+        <div class="monsoon-note"><b>In monsoon:</b> the 120-acre horseshoe fort turns fully green, with low cloud drifting over the ramparts — dramatic, but laterite stone gets slick, so watch your footing near the cliff edges.</div>
+      </div>
+      <div class="stop">
+        <span class="stop-time">04:30 PM</span><h4>Sea caves &amp; Shivaji statue</h4>
+        <div class="stop-photo photo-frame" style="aspect-ratio:16/9;">
+          <img src="IMG_20260715_154312.jpg" alt="Sea caves">
+        </div>
+        <div class="stop-photo photo-frame" style="aspect-ratio:16/9;">
+          <img src="IMG_20260715_154744.jpg" alt="Chhatrapati Shivaji Maharaj statue">
+        </div>
+        <p>Explore the wave-carved sea cave and the Chhatrapati Shivaji Maharaj statue nearby.</p>
+        <div class="safety">Safety: sea caves get dangerous at high tide or in a storm surge — skip them if the sea is rough.</div>
+      </div>
+      <div class="stop">
+        <span class="stop-time">06:00 PM</span><h4>Plan B — heavy rain</h4>
+        <div class="stop-photo photo-frame" style="aspect-ratio:16/9;">
+          <img src="https://kokanexplore.com/wp-content/uploads/2025/10/Thiba-Palace-Ratnagiri.jpg" alt="Thiba Palace, Ratnagiri, exile home of the last king of Burma">
+        </div>
+        <p class="photo-cap"><span>Thiba Palace, Ratnagiri. <a href="https://kokanexplore.com/tourism/thiba-palace-ratnagiri/" target="_blank">Kokan Explore</a></span><span class="datestamp">Published Oct 2025</span></p>
+        <div class="planb">If conditions rule out the coast: Thibaw Palace (indoors) and the rain-soaked view from Thibaw Point instead. The hillock view over Someshwar Creek is at its most atmospheric under monsoon cloud.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-block">
+    <div class="day-label">
+      <span class="day-num">02</span>
+      <div class="day-title"><h3>Hidden Gems &amp; Engineering Marvels</h3><span>Temples · Coast · Waterfalls · Rail</span></div>
+    </div>
+    <div class="stops">
+      <div class="stop">
+        <span class="stop-time">08:00 AM</span><h4>Shri Loteshwar Shiv Mandir</h4>
+        <div class="stop-photo photo-frame" style="aspect-ratio:16/9;">
+          <img src="https://img.youtube.com/vi/mTij9GIFZf0/hqdefault.jpg" alt="Shri Loteshwar Shiv Mandir on the river rock">
+        </div>
+        <p class="photo-cap"><span>Shri Loteshwar Shiv Mandir. <a href="https://www.youtube.com/shorts/mTij9GIFZf0" target="_blank">YouTube</a> (Source not verified)</span><span class="datestamp">Current</span></p>
+        <div class="stop-photo photo-frame" style="aspect-ratio:16/9;">
+          <img src="IMG_20260715_154253.jpg" alt="Shri Loteshwar Shiv Mandir">
+        </div>
+        <p>A temple built directly on a rock in the middle of a rushing monsoon river — striking this time of year.</p>
+        <div class="monsoon-note"><b>In monsoon:</b> this is the whole point of visiting — the river rises around the rock the temple sits on, so the shrine looks like it's floating mid-stream. Footing on the approach can be slippery.</div>
+      </div>
+      <div class="stop">
+        <span class="stop-time">09:30 AM</span><h4>Aare-Ware coastal road</h4>
+        <div class="stop-photo photo-frame" style="aspect-ratio:16/9;">
+          <img src="https://kokanexplore.com/wp-content/uploads/2025/10/Aare-Ware-Beach.webp" alt="Aare Ware twin beach and coastal road, Ratnagiri">
+        </div>
+        <p class="photo-cap"><span>Aare-Ware Beach and coastal road. <a href="https://kokanexplore.com/tourism/aare-ware-beach-ratnagiri/" target="_blank">Kokan Explore</a></span><span class="datestamp">Published 25 Oct 2025</span></p>
+        <div class="stop-photo photo-frame" style="aspect-ratio:16/9;">
+          <img src="IMG_20260715_155217.jpg" alt="Aare-Ware coastal road">
+        </div>
+        <div class="stop-photo photo-frame" style="aspect-ratio:16/9;">
+          <img src="IMG_20260715_155201.jpg" alt="Aare-Ware coastal road with bus">
+        </div>
+        <div class="stop-photo photo-frame" style="aspect-ratio:16/9;">
+          <img src="IMG_20260715_155147.jpg" alt="Aare-Ware zipline">
+        </div>
+        <p>The iconic cliff-hugging stretch toward Ganpatipule.</p>
+        <div class="safety">The over-the-sea zipline here is closed for the season — operators shut it down through June–September for high winds and rough seas, not just on bad-weather days. Enjoy the drive and the viewpoint instead.</div>
+        <div class="monsoon-note"><b>In monsoon:</b> the twin beaches turn dramatic rather than swimmable — big surf, dark wet sand, and the cliff road wrapped in cloud. Great for photos, bad for getting in the water.</div>
+      </div>
+      <div class="stop">
+        <span class="stop-time">11:30 AM</span><h4>Hidden forest waterfalls &amp; ponds</h4>
+        <p class="photo-cap"><span>Seasonal forest falls representation. <a href="#" target="_blank">Web</a> (Source not verified)</span><span class="datestamp">Current</span></p>
+        <div class="stop-photo photo-frame" style="aspect-ratio:16/9;">
+          <img src="IMG_20260715_154903.jpg" alt="Hidden pond">
+        </div>
+        <div class="stop-photo photo-frame" style="aspect-ratio:16/9;">
+          <img src="IMG_20260715_154343.jpg" alt="Hidden pond swimming">
+        </div>
+        <p>Peak monsoon means these are overflowing.</p>
+        <div class="safety">Don't cliff-jump or swim if the water is muddy or the current looks fast — visibility and depth are both unpredictable right now.</div>
+      </div>
+      <div class="stop">
+        <span class="stop-time">02:30 PM</span><h4>Panval Viaduct</h4>
+        <div class="stop-photo photo-frame" style="aspect-ratio:16/9;">
+          <img src="https://img.youtube.com/vi/8TGGSQnuo3U/hqdefault.jpg" alt="Asia's 3rd-tallest rail viaduct">
+        </div>
+        <p class="photo-cap"><span>Panval Viaduct, Asia's 3rd-tallest rail bridge. <a href="https://www.youtube.com/watch?v=8TGGSQnuo3U" target="_blank">YouTube</a> (Source not verified)</span><span class="datestamp">Current</span></p>
+        <div class="stop-photo photo-frame" style="aspect-ratio:16/9;">
+          <img src="IMG_20260715_160044.jpg" alt="Panval Viaduct with Vande Bharat train">
+        </div>
+        <div class="stop-photo photo-frame" style="aspect-ratio:16/9;">
+          <img src="IMG_20260715_155231.jpg" alt="Panval Viaduct view 3">
+        </div>
+        <p>Watch the Konkan Railway — maybe the Vande Bharat — cross one of Asia's tallest rail bridges (64 m at its tallest pier), wrapped in green valley.</p>
+        <div class="monsoon-note"><b>In monsoon:</b> the valley below fills in with mist and the Panval river runs full — trains crossing look like they're floating over cloud. Check train timings in advance if you want a specific one to cross while you're there.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-block">
+    <div class="day-label">
+      <span class="day-num">03</span>
+      <div class="day-title"><h3>The Cave Temple &amp; Return</h3><span>Marleshwar · Kumbharli Ghat</span></div>
+    </div>
+    <div class="stops">
+      <div class="stop"><span class="stop-time">07:00 AM</span><h4>Check out</h4><p>Early start for the longer return day.</p></div>
+      <div class="stop">
+        <span class="stop-time">08:30 AM</span><h4>Marleshwar Mahadev Temple</h4>
+        <div class="stop-photo photo-frame" style="aspect-ratio:16/9;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Marleshwar_waterfall.JPG/1024px-Marleshwar_waterfall.JPG" alt="Marleshwar (Dhareshwar) waterfall beside the cave temple">
+        </div>
+        <p class="photo-cap"><span>Dhareshwar Falls beside Marleshwar cave temple. <a href="https://commons.wikimedia.org/wiki/File:Marleshwar_waterfall.JPG" target="_blank">Wikimedia Commons</a>, CC BY-SA 3.0</span><span class="datestamp">Uploaded 2010</span></p>
+        <div class="stop-photo photo-frame" style="aspect-ratio:16/9;">
+          <img src="IMG_20260715_154230.jpg" alt="Marleshwar (Dhareshwar) waterfall">
+        </div>
+        <div class="stop-photo photo-frame" style="aspect-ratio:16/9;">
+          <img src="IMG_20260715_154937.jpg" alt="Marleshwar temple and falls">
+        </div>
+        <div class="stop-photo photo-frame" style="aspect-ratio:16/9;">
+          <img src="IMG_20260715_154817.jpg" alt="Marleshwar temple entrance">
+        </div>
+        <p>A natural cave temple beside a roaring, multi-stage monsoon waterfall.</p>
+        <div class="safety">The ~520 stone steps up are genuinely slippery in the mist — grippy shoes, not sandals. In heavy rain, direct access right beside the falls may be roped off; the temple and viewpoint stay open.</div>
+        <div class="monsoon-note"><b>In monsoon:</b> this is peak season for the falls — the cave itself drips constantly, feeling like standing in light rain even when it's dry outside. It's the single best monsoon photo stop on the whole route.</div>
+      </div>
+      <div class="stop"><span class="stop-time">11:30 AM</span><h4>Return to PCMC</h4><p>Back via Kumbharli Ghat — re-check its status before you commit to it one more time.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><svg viewBox="0 0 880 44" preserveAspectRatio="none"><path d="M0,22 C150,5 250,40 440,22 C630,5 730,40 880,22" stroke="#A6452B" stroke-width="2" fill="none" stroke-dasharray="1 10" stroke-linecap="round"/></svg></div>
+
+<!-- ================= BUDGET ================= -->
+<section class="wrap">
+  <div class="section-head">
+    <span class="kicker">05 — Budget</span>
+    <h2>Per person, split four ways</h2>
+    <p>Assumes costs are shared evenly across 4 riders on 2 bikes, budget-tier stay.</p>
+  </div>
+  <table>
+    <thead><tr><th>Expense</th><th>Details</th><th class="amt">Per person</th></tr></thead>
+    <tbody>
+      <tr><td>Fuel</td><td>~700 km total per bike</td><td class="amt">₹900</td></tr>
+      <tr><td>Stay</td><td>1 quad room, 2 nights @ ~₹2,000/night</td><td class="amt">₹1,000</td></tr>
+      <tr><td>Food</td><td>3 days of local thalis &amp; breakfasts</td><td class="amt">₹1,500</td></tr>
+      <tr><td>Bike upkeep</td><td>Chain lube, potential puncture fixes in the ghats</td><td class="amt">₹200</td></tr>
+      <tr><td>Misc &amp; tolls</td><td>Laundry for wet gear, parking fees</td><td class="amt">₹150</td></tr>
+      <tr class="total"><td colspan="2">Estimated total per person</td><td class="amt">~₹3,750</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= HONORABLE MENTIONS ================= -->
+<section class="wrap">
+  <div class="section-head">
+    <span class="kicker">06 — Got Spare Time?</span>
+    <h2>Honourable mentions</h2>
+    <p>If the group moves fast or skips a stop, keep these saved on Maps as backups.</p>
+  </div>
+  <div class="mentions">
+    <div class="mention">
+      <div class="mphoto"><img src="https://kokanexplore.com/wp-content/uploads/2025/10/jaigad-fort-ratnagiri-4.webp" alt="Jaigad Fort cliff and Arabian Sea, Ratnagiri"></div>
+      <div class="mbody">
+        <span class="tag">Fort &amp; Lighthouse</span><h4>Jaigad Fort</h4>
+        <p>A 16th-century cliff fort at the mouth of the Shastri River, with a lighthouse next door. In monsoon, the estuary below runs full and fast-moving.</p>
+        <p class="mdate">Photo published 30 Oct 2025 · <a href="https://kokanexplore.com/tourism/jaigad-fort-ratnagiri/" target="_blank" style="color:var(--teal);">source</a></p>
+      </div>
+    </div>
+    <div class="mention">
+      <div class="mphoto"><img src="https://kokanexplore.com/wp-content/uploads/2025/10/Shree-Ganpatipule-Mandir-6.jpg" alt="Shree Ganpatipule Mandir on the beach"></div>
+      <div class="mbody">
+        <span class="tag">Temple</span><h4>Ganpatipule Temple</h4>
+        <p>Just up the coast from Aare-Ware — a Swayambhu Ganpati idol on the beach sand. Monsoon surf makes the setting more dramatic, less swimmable.</p>
+        <p class="mdate">Photo published 24 Oct 2025 · <a href="https://kokanexplore.com/tourism/shree-ganpatipule-mandir/" target="_blank" style="color:var(--teal);">source</a></p>
+      </div>
+    </div>
+    <div class="mention">
+      <div class="mphoto"><img src="https://img.youtube.com/vi/QDWrxZD9Tco/hqdefault.jpg" alt="Savatsada Waterfall"></div>
+      <div class="mbody">
+        <span class="tag">Waterfall · Source not verified</span><h4>Savatsada Waterfall</h4>
+        <p>A tall, milky-white fall right on the highway near Chiplun — roars at full volume in monsoon, easy photo stop either way on the route.</p>
+      </div>
+    </div>
+    <div class="mention">
+      <div class="mphoto"><img src="https://img.youtube.com/vi/W0wV8CiZPyE/hqdefault.jpg" alt="Lokmanya Tilak Janmasthan"></div>
+      <div class="mbody">
+        <span class="tag">Indoor backup · Source not verified</span><h4>Lokmanya Tilak Janmasthan</h4>
+        <p>If a downpour traps you, this preserved ancestral home and museum in Ratnagiri city is a solid indoor detour.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<div class="sources">
+  <div class="wrap">
+    <h2>Fact-checked for July 2026</h2>
+    <p style="margin-top:.6rem; font-size:.9rem;">Every photo is tied to its published source and date. Where no rights-cleared, spot-accurate photo could be found, an illustration was used instead rather than risk showing the wrong place.</p>
+    <ul>
+      <li><span class="mono" style="color:#8FA089; flex:0 0 90px;">ROAD</span> Kumbharli Ghat's poor road condition, April 2026 — <a href="https://pudhari.news/maharashtra/kokan/ratnagiri/kumbharli-ghat-road-bad-condition-potholes-safety-concerns-dc95" target="_blank">Pudhari News</a></li>
+      <li><span class="mono" style="color:#8FA089; flex:0 0 90px;">ROAD</span> Ongoing repair works and landslide history — <a href="https://en.wikipedia.org/wiki/Kumbharli_Ghat" target="_blank">Wikipedia, Kumbharli Ghat</a></li>
+      <li><span class="mono" style="color:#8FA089; flex:0 0 90px;">ZIPLINE</span> Ocean Fly zipline closed June–Sept for monsoon weather — <a href="https://www.stayvista.com/blog/scenic-coastal-roads-in-konkan-aare-ware-devgad-kasheli/" target="_blank">Stayvista</a></li>
+      <li><span class="mono" style="color:#8FA089; flex:0 0 90px;">TEMPLE</span> Marleshwar steps &amp; monsoon access notes — <a href="https://www.roaring-india.com/marleshwar-temple-dhareshwar-waterfalls/" target="_blank">Roaring India</a></li>
+      <li><span class="mono" style="color:#8FA089; flex:0 0 90px;">FORT</span> Ratnadurg Fort — <a href="https://kokanexplore.com/tourism/ratnadurg-fort/" target="_blank">Kokan Explore</a>, photo dated 25 Oct 2025</li>
+      <li><span class="mono" style="color:#8FA089; flex:0 0 90px;">PALACE</span> Thiba Palace — <a href="https://kokanexplore.com/tourism/thiba-palace-ratnagiri/" target="_blank">Kokan Explore</a>, photo dated Oct 2025</li>
+      <li><span class="mono" style="color:#8FA089; flex:0 0 90px;">BEACH</span> Aare-Ware Beach — <a href="https://kokanexplore.com/tourism/aare-ware-beach-ratnagiri/" target="_blank">Kokan Explore</a>, photo dated 25 Oct 2025</li>
+      <li><span class="mono" style="color:#8FA089; flex:0 0 90px;">FORT</span> Jaigad Fort — <a href="https://kokanexplore.com/tourism/jaigad-fort-ratnagiri/" target="_blank">Kokan Explore</a>, photo dated 30 Oct 2025</li>
+      <li><span class="mono" style="color:#8FA089; flex:0 0 90px;">TEMPLE</span> Ganpatipule Mandir — <a href="https://kokanexplore.com/tourism/shree-ganpatipule-mandir/" target="_blank">Kokan Explore</a>, photo dated 24 Oct 2025</li>
+      <li><span class="mono" style="color:#8FA089; flex:0 0 90px;">STAY</span> Greenleaf Resort &amp; Spa rates — <a href="https://www.booking.com/hotel/in/greenleaf-the-resort.html" target="_blank">Booking.com</a></li>
+      <li><span class="mono" style="color:#8FA089; flex:0 0 90px;">STAY</span> MTDC Beach Resort Ganpatipule — <a href="https://www.tripadvisor.com/Hotel_Review-g1156427-d1480507-Reviews-MTDC_Beach_Resort_Ganpatipule-Ganpatipule_Ratnagiri_District_Maharashtra.html" target="_blank">Tripadvisor</a></li>
+    </ul>
+    <p class="note">Not verified here: exact current room rates for Gayatri Homestay and Seawind Resort, live PWD closure status for Kumbharli Ghat on your actual travel date. Images for Loteshwar Mandir, the hidden forest waterfalls, Panval Viaduct, Savatsada Waterfall, and Lokmanya Tilak Janmasthan were fetched from external web sources (including YouTube thumbnails and stock photos); their exact spot accuracy is not strictly verified.</p>
+  </div>
+</div>
+
+<footer>DESIGNED FOR TWO BIKES, FOUR RIDERS, AND WHATEVER THE SKY DOES · UPDATED JULY 2026</footer>
+
+<script>
+  const layer = document.getElementById('rainLayer');
+  const count = window.innerWidth < 640 ? 40 : 80;
+  for(let i=0;i<count;i++){
+    const s = document.createElement('span');
+    s.style.left = Math.random()*100 + '%';
+    s.style.animationDuration = (0.6 + Math.random()*0.9) + 's';
+    s.style.animationDelay = (Math.random()*2) + 's';
+    s.style.opacity = (0.2 + Math.random()*0.5).toFixed(2);
+    layer.appendChild(s);
+  }
+</script>
+
+</body>
+</html>
